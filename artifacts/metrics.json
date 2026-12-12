@@ -1,0 +1,2888 @@
+{
+  "data": {
+    "raw_loans": 163987,
+    "model_loans": 163935,
+    "excluded_by_quality_rules": 52,
+    "train": 98361,
+    "validation": 32787,
+    "holdout": 32787,
+    "default_rate": 0.1831
+  },
+  "quality_checks": [
+    {
+      "check": "missing_annual_inc",
+      "failing_rows": 4,
+      "total_rows": 163987,
+      "failing_pct": 0.002
+    },
+    {
+      "check": "missing_emp_length",
+      "failing_rows": 5804,
+      "total_rows": 163987,
+      "failing_pct": 3.539
+    },
+    {
+      "check": "missing_revol_util",
+      "failing_rows": 193,
+      "total_rows": 163987,
+      "failing_pct": 0.118
+    },
+    {
+      "check": "missing_credit_history",
+      "failing_rows": 29,
+      "total_rows": 163987,
+      "failing_pct": 0.018
+    },
+    {
+      "check": "non_positive_income",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    },
+    {
+      "check": "extreme_income_over_1m",
+      "failing_rows": 23,
+      "total_rows": 163987,
+      "failing_pct": 0.014
+    },
+    {
+      "check": "dti_out_of_range",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    },
+    {
+      "check": "revol_util_over_120",
+      "failing_rows": 4,
+      "total_rows": 163987,
+      "failing_pct": 0.002
+    },
+    {
+      "check": "int_rate_out_of_range",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    },
+    {
+      "check": "loan_amnt_out_of_range",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    },
+    {
+      "check": "unknown_term",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    },
+    {
+      "check": "rare_home_ownership",
+      "failing_rows": 187,
+      "total_rows": 163987,
+      "failing_pct": 0.114
+    },
+    {
+      "check": "invalid_target",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    },
+    {
+      "check": "duplicate_rows",
+      "failing_rows": 0,
+      "total_rows": 163987,
+      "failing_pct": 0.0
+    }
+  ],
+  "model_selected": "gradient_boosting",
+  "model_comparison": {
+    "logistic_regression": {
+      "train": {
+        "auc": 0.7056,
+        "gini": 0.4112,
+        "ks": 0.2987,
+        "brier": 0.1373,
+        "mean_pd": 0.1831,
+        "default_rate": 0.1831
+      },
+      "validation": {
+        "auc": 0.7073,
+        "gini": 0.4147,
+        "ks": 0.3077,
+        "brier": 0.1371,
+        "mean_pd": 0.1836,
+        "default_rate": 0.1831
+      }
+    },
+    "gradient_boosting": {
+      "train": {
+        "auc": 0.7406,
+        "gini": 0.4812,
+        "ks": 0.3499,
+        "brier": 0.1321,
+        "mean_pd": 0.183,
+        "default_rate": 0.1831
+      },
+      "validation": {
+        "auc": 0.7121,
+        "gini": 0.4243,
+        "ks": 0.3119,
+        "brier": 0.1363,
+        "mean_pd": 0.1837,
+        "default_rate": 0.1831
+      }
+    }
+  },
+  "holdout": {
+    "auc": 0.701,
+    "gini": 0.4019,
+    "ks": 0.2942,
+    "brier": 0.1378,
+    "mean_pd": 0.1833,
+    "default_rate": 0.1831
+  },
+  "calibration_holdout": [
+    {
+      "band": 1,
+      "loans": 3279,
+      "mean_pd": 0.0391,
+      "default_rate": 0.0387,
+      "min_pd": 0.0116,
+      "max_pd": 0.0587
+    },
+    {
+      "band": 2,
+      "loans": 3279,
+      "mean_pd": 0.0738,
+      "default_rate": 0.079,
+      "min_pd": 0.0587,
+      "max_pd": 0.0871
+    },
+    {
+      "band": 3,
+      "loans": 3278,
+      "mean_pd": 0.0987,
+      "default_rate": 0.0995,
+      "min_pd": 0.0871,
+      "max_pd": 0.1099
+    },
+    {
+      "band": 4,
+      "loans": 3279,
+      "mean_pd": 0.1208,
+      "default_rate": 0.1205,
+      "min_pd": 0.1099,
+      "max_pd": 0.1322
+    },
+    {
+      "band": 5,
+      "loans": 3279,
+      "mean_pd": 0.1446,
+      "default_rate": 0.1473,
+      "min_pd": 0.1322,
+      "max_pd": 0.158
+    },
+    {
+      "band": 6,
+      "loans": 3278,
+      "mean_pd": 0.1721,
+      "default_rate": 0.1779,
+      "min_pd": 0.158,
+      "max_pd": 0.1873
+    },
+    {
+      "band": 7,
+      "loans": 3279,
+      "mean_pd": 0.2049,
+      "default_rate": 0.2074,
+      "min_pd": 0.1874,
+      "max_pd": 0.2243
+    },
+    {
+      "band": 8,
+      "loans": 3278,
+      "mean_pd": 0.2477,
+      "default_rate": 0.2483,
+      "min_pd": 0.2243,
+      "max_pd": 0.2749
+    },
+    {
+      "band": 9,
+      "loans": 3279,
+      "mean_pd": 0.3086,
+      "default_rate": 0.3056,
+      "min_pd": 0.2749,
+      "max_pd": 0.3484
+    },
+    {
+      "band": 10,
+      "loans": 3279,
+      "mean_pd": 0.4223,
+      "default_rate": 0.4068,
+      "min_pd": 0.3484,
+      "max_pd": 0.6475
+    }
+  ],
+  "roc_holdout": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0052,
+      "tpr": 0.029
+    },
+    {
+      "fpr": 0.0116,
+      "tpr": 0.0511
+    },
+    {
+      "fpr": 0.0181,
+      "tpr": 0.0733
+    },
+    {
+      "fpr": 0.024,
+      "tpr": 0.0941
+    },
+    {
+      "fpr": 0.0306,
+      "tpr": 0.1141
+    },
+    {
+      "fpr": 0.0374,
+      "tpr": 0.1349
+    },
+    {
+      "fpr": 0.0443,
+      "tpr": 0.1564
+    },
+    {
+      "fpr": 0.0509,
+      "tpr": 0.1756
+    },
+    {
+      "fpr": 0.0598,
+      "tpr": 0.1942
+    },
+    {
+      "fpr": 0.0679,
+      "tpr": 0.2124
+    },
+    {
+      "fpr": 0.0768,
+      "tpr": 0.2312
+    },
+    {
+      "fpr": 0.0859,
+      "tpr": 0.2502
+    },
+    {
+      "fpr": 0.0942,
+      "tpr": 0.2687
+    },
+    {
+      "fpr": 0.1039,
+      "tpr": 0.2882
+    },
+    {
+      "fpr": 0.1133,
+      "tpr": 0.3078
+    },
+    {
+      "fpr": 0.1232,
+      "tpr": 0.326
+    },
+    {
+      "fpr": 0.1327,
+      "tpr": 0.3407
+    },
+    {
+      "fpr": 0.1423,
+      "tpr": 0.3595
+    },
+    {
+      "fpr": 0.152,
+      "tpr": 0.3775
+    },
+    {
+      "fpr": 0.1613,
+      "tpr": 0.3961
+    },
+    {
+      "fpr": 0.1714,
+      "tpr": 0.4158
+    },
+    {
+      "fpr": 0.1832,
+      "tpr": 0.4334
+    },
+    {
+      "fpr": 0.1936,
+      "tpr": 0.4506
+    },
+    {
+      "fpr": 0.2045,
+      "tpr": 0.4669
+    },
+    {
+      "fpr": 0.2192,
+      "tpr": 0.4839
+    },
+    {
+      "fpr": 0.2308,
+      "tpr": 0.5012
+    },
+    {
+      "fpr": 0.2444,
+      "tpr": 0.5177
+    },
+    {
+      "fpr": 0.2572,
+      "tpr": 0.5349
+    },
+    {
+      "fpr": 0.2706,
+      "tpr": 0.5501
+    },
+    {
+      "fpr": 0.2844,
+      "tpr": 0.5664
+    },
+    {
+      "fpr": 0.2996,
+      "tpr": 0.5832
+    },
+    {
+      "fpr": 0.3125,
+      "tpr": 0.5992
+    },
+    {
+      "fpr": 0.3248,
+      "tpr": 0.6144
+    },
+    {
+      "fpr": 0.3405,
+      "tpr": 0.6314
+    },
+    {
+      "fpr": 0.3553,
+      "tpr": 0.6468
+    },
+    {
+      "fpr": 0.372,
+      "tpr": 0.6627
+    },
+    {
+      "fpr": 0.3869,
+      "tpr": 0.6777
+    },
+    {
+      "fpr": 0.4015,
+      "tpr": 0.6942
+    },
+    {
+      "fpr": 0.4179,
+      "tpr": 0.7096
+    },
+    {
+      "fpr": 0.4335,
+      "tpr": 0.7256
+    },
+    {
+      "fpr": 0.4552,
+      "tpr": 0.7403
+    },
+    {
+      "fpr": 0.4742,
+      "tpr": 0.7553
+    },
+    {
+      "fpr": 0.4933,
+      "tpr": 0.7709
+    },
+    {
+      "fpr": 0.5117,
+      "tpr": 0.7853
+    },
+    {
+      "fpr": 0.5324,
+      "tpr": 0.8014
+    },
+    {
+      "fpr": 0.5532,
+      "tpr": 0.8166
+    },
+    {
+      "fpr": 0.573,
+      "tpr": 0.8308
+    },
+    {
+      "fpr": 0.5957,
+      "tpr": 0.8447
+    },
+    {
+      "fpr": 0.6215,
+      "tpr": 0.8604
+    },
+    {
+      "fpr": 0.6484,
+      "tpr": 0.8751
+    },
+    {
+      "fpr": 0.6769,
+      "tpr": 0.8892
+    },
+    {
+      "fpr": 0.7043,
+      "tpr": 0.904
+    },
+    {
+      "fpr": 0.7311,
+      "tpr": 0.9179
+    },
+    {
+      "fpr": 0.7614,
+      "tpr": 0.9322
+    },
+    {
+      "fpr": 0.7935,
+      "tpr": 0.9464
+    },
+    {
+      "fpr": 0.8292,
+      "tpr": 0.9597
+    },
+    {
+      "fpr": 0.8703,
+      "tpr": 0.9737
+    },
+    {
+      "fpr": 0.917,
+      "tpr": 0.987
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "economics": {
+    "lgd": 0.6,
+    "cutoff": 0.295,
+    "cutoff_chosen_on": "validation"
+  },
+  "cutoff_curve_validation": [
+    {
+      "cutoff": 0.02,
+      "approval_rate": 0.0054,
+      "realised_profit": 89987.4867,
+      "expected_loss": 17825.2772,
+      "approved_volume": 1654025.0,
+      "bad_rate_approved": 0.0113
+    },
+    {
+      "cutoff": 0.025,
+      "approval_rate": 0.0161,
+      "realised_profit": 273928.499,
+      "expected_loss": 72920.0694,
+      "approved_volume": 5681375.0,
+      "bad_rate_approved": 0.0208
+    },
+    {
+      "cutoff": 0.03,
+      "approval_rate": 0.0267,
+      "realised_profit": 484101.0033,
+      "expected_loss": 142967.3415,
+      "approved_volume": 9943550.0,
+      "bad_rate_approved": 0.0229
+    },
+    {
+      "cutoff": 0.035,
+      "approval_rate": 0.0383,
+      "realised_profit": 707804.1792,
+      "expected_loss": 237372.9004,
+      "approved_volume": 14782225.0,
+      "bad_rate_approved": 0.0287
+    },
+    {
+      "cutoff": 0.04,
+      "approval_rate": 0.0497,
+      "realised_profit": 877925.8075,
+      "expected_loss": 338418.3433,
+      "approved_volume": 19271350.0,
+      "bad_rate_approved": 0.0344
+    },
+    {
+      "cutoff": 0.045,
+      "approval_rate": 0.061,
+      "realised_profit": 1064079.5736,
+      "expected_loss": 445704.1465,
+      "approved_volume": 23479850.0,
+      "bad_rate_approved": 0.037
+    },
+    {
+      "cutoff": 0.05,
+      "approval_rate": 0.0734,
+      "realised_profit": 1272673.8433,
+      "expected_loss": 575426.7436,
+      "approved_volume": 28038675.0,
+      "bad_rate_approved": 0.0407
+    },
+    {
+      "cutoff": 0.055,
+      "approval_rate": 0.0855,
+      "realised_profit": 1546053.1115,
+      "expected_loss": 725057.0166,
+      "approved_volume": 32785575.0,
+      "bad_rate_approved": 0.0407
+    },
+    {
+      "cutoff": 0.06,
+      "approval_rate": 0.1003,
+      "realised_profit": 1847353.0119,
+      "expected_loss": 934803.473,
+      "approved_volume": 38863300.0,
+      "bad_rate_approved": 0.0441
+    },
+    {
+      "cutoff": 0.065,
+      "approval_rate": 0.1148,
+      "realised_profit": 2154763.1722,
+      "expected_loss": 1149656.7934,
+      "approved_volume": 44577375.0,
+      "bad_rate_approved": 0.0462
+    },
+    {
+      "cutoff": 0.07,
+      "approval_rate": 0.1318,
+      "realised_profit": 2587338.7518,
+      "expected_loss": 1433104.5042,
+      "approved_volume": 51576125.0,
+      "bad_rate_approved": 0.0477
+    },
+    {
+      "cutoff": 0.075,
+      "approval_rate": 0.1503,
+      "realised_profit": 3055697.0228,
+      "expected_loss": 1756994.2812,
+      "approved_volume": 59016075.0,
+      "bad_rate_approved": 0.0501
+    },
+    {
+      "cutoff": 0.08,
+      "approval_rate": 0.1694,
+      "realised_profit": 3395732.5953,
+      "expected_loss": 2100970.8709,
+      "approved_volume": 66411250.0,
+      "bad_rate_approved": 0.0536
+    },
+    {
+      "cutoff": 0.085,
+      "approval_rate": 0.1886,
+      "realised_profit": 3813333.0245,
+      "expected_loss": 2475295.0425,
+      "approved_volume": 73963325.0,
+      "bad_rate_approved": 0.0556
+    },
+    {
+      "cutoff": 0.09,
+      "approval_rate": 0.2094,
+      "realised_profit": 4296314.9674,
+      "expected_loss": 2915485.7486,
+      "approved_volume": 82338375.0,
+      "bad_rate_approved": 0.0567
+    },
+    {
+      "cutoff": 0.095,
+      "approval_rate": 0.2309,
+      "realised_profit": 4741811.6769,
+      "expected_loss": 3383880.3864,
+      "approved_volume": 90774875.0,
+      "bad_rate_approved": 0.0606
+    },
+    {
+      "cutoff": 0.1,
+      "approval_rate": 0.2528,
+      "realised_profit": 5334079.1498,
+      "expected_loss": 3868985.6501,
+      "approved_volume": 99065125.0,
+      "bad_rate_approved": 0.062
+    },
+    {
+      "cutoff": 0.105,
+      "approval_rate": 0.2765,
+      "realised_profit": 5826329.6036,
+      "expected_loss": 4430581.2155,
+      "approved_volume": 108196700.0,
+      "bad_rate_approved": 0.0652
+    },
+    {
+      "cutoff": 0.11,
+      "approval_rate": 0.2975,
+      "realised_profit": 6314732.3181,
+      "expected_loss": 4949348.9998,
+      "approved_volume": 116236325.0,
+      "bad_rate_approved": 0.0672
+    },
+    {
+      "cutoff": 0.115,
+      "approval_rate": 0.3208,
+      "realised_profit": 6959538.3544,
+      "expected_loss": 5541608.8478,
+      "approved_volume": 125008225.0,
+      "bad_rate_approved": 0.0686
+    },
+    {
+      "cutoff": 0.12,
+      "approval_rate": 0.3431,
+      "realised_profit": 7483771.6665,
+      "expected_loss": 6150405.0638,
+      "approved_volume": 133642100.0,
+      "bad_rate_approved": 0.0702
+    },
+    {
+      "cutoff": 0.125,
+      "approval_rate": 0.367,
+      "realised_profit": 8113551.2388,
+      "expected_loss": 6831892.0867,
+      "approved_volume": 142912575.0,
+      "bad_rate_approved": 0.0734
+    },
+    {
+      "cutoff": 0.13,
+      "approval_rate": 0.3893,
+      "realised_profit": 8602479.6349,
+      "expected_loss": 7479514.7763,
+      "approved_volume": 151375875.0,
+      "bad_rate_approved": 0.0769
+    },
+    {
+      "cutoff": 0.135,
+      "approval_rate": 0.4104,
+      "realised_profit": 8813432.4866,
+      "expected_loss": 8132594.8051,
+      "approved_volume": 159588725.0,
+      "bad_rate_approved": 0.0808
+    },
+    {
+      "cutoff": 0.14,
+      "approval_rate": 0.43,
+      "realised_profit": 9358994.1286,
+      "expected_loss": 8771960.2839,
+      "approved_volume": 167337875.0,
+      "bad_rate_approved": 0.0829
+    },
+    {
+      "cutoff": 0.145,
+      "approval_rate": 0.4505,
+      "realised_profit": 9806015.3429,
+      "expected_loss": 9459586.4513,
+      "approved_volume": 175380575.0,
+      "bad_rate_approved": 0.0855
+    },
+    {
+      "cutoff": 0.15,
+      "approval_rate": 0.4699,
+      "realised_profit": 10082053.5911,
+      "expected_loss": 10164144.7778,
+      "approved_volume": 183348850.0,
+      "bad_rate_approved": 0.0885
+    },
+    {
+      "cutoff": 0.155,
+      "approval_rate": 0.489,
+      "realised_profit": 10337704.2933,
+      "expected_loss": 10891425.4763,
+      "approved_volume": 191300725.0,
+      "bad_rate_approved": 0.0914
+    },
+    {
+      "cutoff": 0.16,
+      "approval_rate": 0.5081,
+      "realised_profit": 10966126.1886,
+      "expected_loss": 11637811.8588,
+      "approved_volume": 199195525.0,
+      "bad_rate_approved": 0.093
+    },
+    {
+      "cutoff": 0.165,
+      "approval_rate": 0.5269,
+      "realised_profit": 11314040.735,
+      "expected_loss": 12373188.911,
+      "approved_volume": 206738325.0,
+      "bad_rate_approved": 0.096
+    },
+    {
+      "cutoff": 0.17,
+      "approval_rate": 0.5441,
+      "realised_profit": 11514016.3861,
+      "expected_loss": 13056221.9063,
+      "approved_volume": 213538700.0,
+      "bad_rate_approved": 0.0991
+    },
+    {
+      "cutoff": 0.175,
+      "approval_rate": 0.5612,
+      "realised_profit": 12127397.5391,
+      "expected_loss": 13797410.1822,
+      "approved_volume": 220704550.0,
+      "bad_rate_approved": 0.1007
+    },
+    {
+      "cutoff": 0.18,
+      "approval_rate": 0.5771,
+      "realised_profit": 12494497.2584,
+      "expected_loss": 14539159.6356,
+      "approved_volume": 227670600.0,
+      "bad_rate_approved": 0.1025
+    },
+    {
+      "cutoff": 0.185,
+      "approval_rate": 0.5929,
+      "realised_profit": 12891928.762,
+      "expected_loss": 15275069.6708,
+      "approved_volume": 234392200.0,
+      "bad_rate_approved": 0.1047
+    },
+    {
+      "cutoff": 0.19,
+      "approval_rate": 0.6083,
+      "realised_profit": 13109907.8577,
+      "expected_loss": 16009014.2689,
+      "approved_volume": 240915725.0,
+      "bad_rate_approved": 0.1069
+    },
+    {
+      "cutoff": 0.195,
+      "approval_rate": 0.6229,
+      "realised_profit": 13453207.7213,
+      "expected_loss": 16720701.2754,
+      "approved_volume": 247078725.0,
+      "bad_rate_approved": 0.1086
+    },
+    {
+      "cutoff": 0.2,
+      "approval_rate": 0.638,
+      "realised_profit": 13759977.7974,
+      "expected_loss": 17507191.5882,
+      "approved_volume": 253715050.0,
+      "bad_rate_approved": 0.1111
+    },
+    {
+      "cutoff": 0.205,
+      "approval_rate": 0.6515,
+      "realised_profit": 14003460.5594,
+      "expected_loss": 18195103.8872,
+      "approved_volume": 259377025.0,
+      "bad_rate_approved": 0.1132
+    },
+    {
+      "cutoff": 0.21,
+      "approval_rate": 0.6653,
+      "realised_profit": 14383667.8443,
+      "expected_loss": 18943348.3214,
+      "approved_volume": 265385225.0,
+      "bad_rate_approved": 0.1147
+    },
+    {
+      "cutoff": 0.215,
+      "approval_rate": 0.6779,
+      "realised_profit": 14832668.2344,
+      "expected_loss": 19639599.934,
+      "approved_volume": 270843700.0,
+      "bad_rate_approved": 0.1164
+    },
+    {
+      "cutoff": 0.22,
+      "approval_rate": 0.6896,
+      "realised_profit": 14914793.5079,
+      "expected_loss": 20307778.6115,
+      "approved_volume": 275963400.0,
+      "bad_rate_approved": 0.1186
+    },
+    {
+      "cutoff": 0.225,
+      "approval_rate": 0.7011,
+      "realised_profit": 15182707.4688,
+      "expected_loss": 20933276.3207,
+      "approved_volume": 280647200.0,
+      "bad_rate_approved": 0.1204
+    },
+    {
+      "cutoff": 0.23,
+      "approval_rate": 0.712,
+      "realised_profit": 15385644.2042,
+      "expected_loss": 21567836.4067,
+      "approved_volume": 285296325.0,
+      "bad_rate_approved": 0.1221
+    },
+    {
+      "cutoff": 0.235,
+      "approval_rate": 0.7238,
+      "realised_profit": 15521056.541,
+      "expected_loss": 22335706.6032,
+      "approved_volume": 290797800.0,
+      "bad_rate_approved": 0.124
+    },
+    {
+      "cutoff": 0.24,
+      "approval_rate": 0.735,
+      "realised_profit": 15666652.6356,
+      "expected_loss": 23019599.5442,
+      "approved_volume": 295596950.0,
+      "bad_rate_approved": 0.1259
+    },
+    {
+      "cutoff": 0.245,
+      "approval_rate": 0.7452,
+      "realised_profit": 15986270.9772,
+      "expected_loss": 23725685.6013,
+      "approved_volume": 300451925.0,
+      "bad_rate_approved": 0.1275
+    },
+    {
+      "cutoff": 0.25,
+      "approval_rate": 0.7559,
+      "realised_profit": 16141397.4688,
+      "expected_loss": 24428210.5545,
+      "approved_volume": 305184525.0,
+      "bad_rate_approved": 0.1292
+    },
+    {
+      "cutoff": 0.255,
+      "approval_rate": 0.765,
+      "realised_profit": 16328257.6833,
+      "expected_loss": 25071466.254,
+      "approved_volume": 309432450.0,
+      "bad_rate_approved": 0.1306
+    },
+    {
+      "cutoff": 0.26,
+      "approval_rate": 0.7751,
+      "realised_profit": 16531324.7216,
+      "expected_loss": 25791762.3857,
+      "approved_volume": 314091750.0,
+      "bad_rate_approved": 0.1319
+    },
+    {
+      "cutoff": 0.265,
+      "approval_rate": 0.7846,
+      "realised_profit": 16666805.337,
+      "expected_loss": 26469571.314,
+      "approved_volume": 318396850.0,
+      "bad_rate_approved": 0.1336
+    },
+    {
+      "cutoff": 0.27,
+      "approval_rate": 0.7935,
+      "realised_profit": 16702823.2142,
+      "expected_loss": 27119134.7731,
+      "approved_volume": 322446000.0,
+      "bad_rate_approved": 0.1354
+    },
+    {
+      "cutoff": 0.275,
+      "approval_rate": 0.8017,
+      "realised_profit": 16677187.7371,
+      "expected_loss": 27738265.1993,
+      "approved_volume": 326230625.0,
+      "bad_rate_approved": 0.1371
+    },
+    {
+      "cutoff": 0.28,
+      "approval_rate": 0.8103,
+      "realised_profit": 16793712.0832,
+      "expected_loss": 28408615.1818,
+      "approved_volume": 330257800.0,
+      "bad_rate_approved": 0.1385
+    },
+    {
+      "cutoff": 0.285,
+      "approval_rate": 0.8184,
+      "realised_profit": 16770664.0241,
+      "expected_loss": 29031583.6498,
+      "approved_volume": 333933225.0,
+      "bad_rate_approved": 0.1402
+    },
+    {
+      "cutoff": 0.29,
+      "approval_rate": 0.8262,
+      "realised_profit": 16838162.6451,
+      "expected_loss": 29633094.2278,
+      "approved_volume": 337420750.0,
+      "bad_rate_approved": 0.1419
+    },
+    {
+      "cutoff": 0.295,
+      "approval_rate": 0.8329,
+      "realised_profit": 17174182.9707,
+      "expected_loss": 30195167.4047,
+      "approved_volume": 340623125.0,
+      "bad_rate_approved": 0.1424
+    },
+    {
+      "cutoff": 0.3,
+      "approval_rate": 0.841,
+      "realised_profit": 17026358.9551,
+      "expected_loss": 30899423.0168,
+      "approved_volume": 344567500.0,
+      "bad_rate_approved": 0.1441
+    },
+    {
+      "cutoff": 0.305,
+      "approval_rate": 0.8472,
+      "realised_profit": 16994180.5484,
+      "expected_loss": 31447985.1772,
+      "approved_volume": 347588250.0,
+      "bad_rate_approved": 0.1452
+    },
+    {
+      "cutoff": 0.31,
+      "approval_rate": 0.854,
+      "realised_profit": 16861329.1213,
+      "expected_loss": 32079565.4016,
+      "approved_volume": 351010425.0,
+      "bad_rate_approved": 0.147
+    },
+    {
+      "cutoff": 0.315,
+      "approval_rate": 0.8607,
+      "realised_profit": 16991096.019,
+      "expected_loss": 32645910.5826,
+      "approved_volume": 354031425.0,
+      "bad_rate_approved": 0.1483
+    },
+    {
+      "cutoff": 0.32,
+      "approval_rate": 0.8667,
+      "realised_profit": 16870339.6095,
+      "expected_loss": 33191138.973,
+      "approved_volume": 356894075.0,
+      "bad_rate_approved": 0.1496
+    },
+    {
+      "cutoff": 0.325,
+      "approval_rate": 0.8726,
+      "realised_profit": 16836732.3567,
+      "expected_loss": 33758169.5961,
+      "approved_volume": 359824175.0,
+      "bad_rate_approved": 0.1507
+    },
+    {
+      "cutoff": 0.33,
+      "approval_rate": 0.8781,
+      "realised_profit": 16844348.8532,
+      "expected_loss": 34307317.6412,
+      "approved_volume": 362619525.0,
+      "bad_rate_approved": 0.1519
+    },
+    {
+      "cutoff": 0.335,
+      "approval_rate": 0.8841,
+      "realised_profit": 16804673.8295,
+      "expected_loss": 34908419.5016,
+      "approved_volume": 365630350.0,
+      "bad_rate_approved": 0.153
+    },
+    {
+      "cutoff": 0.34,
+      "approval_rate": 0.8894,
+      "realised_profit": 16976954.9044,
+      "expected_loss": 35501461.8762,
+      "approved_volume": 368558775.0,
+      "bad_rate_approved": 0.1538
+    },
+    {
+      "cutoff": 0.345,
+      "approval_rate": 0.8951,
+      "realised_profit": 16796515.3596,
+      "expected_loss": 36094396.2539,
+      "approved_volume": 371442800.0,
+      "bad_rate_approved": 0.1554
+    },
+    {
+      "cutoff": 0.35,
+      "approval_rate": 0.9002,
+      "realised_profit": 16781182.1619,
+      "expected_loss": 36672282.5044,
+      "approved_volume": 374214650.0,
+      "bad_rate_approved": 0.1567
+    },
+    {
+      "cutoff": 0.355,
+      "approval_rate": 0.9054,
+      "realised_profit": 16791950.9208,
+      "expected_loss": 37241794.3631,
+      "approved_volume": 376907700.0,
+      "bad_rate_approved": 0.1577
+    },
+    {
+      "cutoff": 0.36,
+      "approval_rate": 0.9096,
+      "realised_profit": 16710764.4671,
+      "expected_loss": 37725848.8409,
+      "approved_volume": 379164050.0,
+      "bad_rate_approved": 0.1587
+    },
+    {
+      "cutoff": 0.365,
+      "approval_rate": 0.914,
+      "realised_profit": 16843256.0433,
+      "expected_loss": 38267466.9911,
+      "approved_volume": 381653425.0,
+      "bad_rate_approved": 0.1595
+    },
+    {
+      "cutoff": 0.37,
+      "approval_rate": 0.9187,
+      "realised_profit": 16752721.356,
+      "expected_loss": 38856684.5906,
+      "approved_volume": 384326225.0,
+      "bad_rate_approved": 0.1607
+    },
+    {
+      "cutoff": 0.375,
+      "approval_rate": 0.9227,
+      "realised_profit": 16792666.6471,
+      "expected_loss": 39349663.8728,
+      "approved_volume": 386533775.0,
+      "bad_rate_approved": 0.1614
+    },
+    {
+      "cutoff": 0.38,
+      "approval_rate": 0.9269,
+      "realised_profit": 16741068.3172,
+      "expected_loss": 39864771.1817,
+      "approved_volume": 388809775.0,
+      "bad_rate_approved": 0.1626
+    },
+    {
+      "cutoff": 0.385,
+      "approval_rate": 0.9304,
+      "realised_profit": 16791346.6316,
+      "expected_loss": 40289381.035,
+      "approved_volume": 390660525.0,
+      "bad_rate_approved": 0.1631
+    },
+    {
+      "cutoff": 0.39,
+      "approval_rate": 0.9341,
+      "realised_profit": 16752946.8498,
+      "expected_loss": 40780553.9613,
+      "approved_volume": 392772875.0,
+      "bad_rate_approved": 0.1638
+    },
+    {
+      "cutoff": 0.395,
+      "approval_rate": 0.938,
+      "realised_profit": 16603171.7969,
+      "expected_loss": 41277753.6344,
+      "approved_volume": 394884175.0,
+      "bad_rate_approved": 0.165
+    },
+    {
+      "cutoff": 0.4,
+      "approval_rate": 0.9417,
+      "realised_profit": 16682802.7718,
+      "expected_loss": 41758088.9902,
+      "approved_volume": 396898650.0,
+      "bad_rate_approved": 0.1656
+    },
+    {
+      "cutoff": 0.405,
+      "approval_rate": 0.945,
+      "realised_profit": 16693875.1331,
+      "expected_loss": 42178678.5735,
+      "approved_volume": 398639650.0,
+      "bad_rate_approved": 0.1663
+    },
+    {
+      "cutoff": 0.41,
+      "approval_rate": 0.9491,
+      "realised_profit": 16470556.6073,
+      "expected_loss": 42732931.6467,
+      "approved_volume": 400907225.0,
+      "bad_rate_approved": 0.1674
+    },
+    {
+      "cutoff": 0.415,
+      "approval_rate": 0.9524,
+      "realised_profit": 16501096.0861,
+      "expected_loss": 43185005.8186,
+      "approved_volume": 402734200.0,
+      "bad_rate_approved": 0.168
+    },
+    {
+      "cutoff": 0.42,
+      "approval_rate": 0.9555,
+      "realised_profit": 16349751.9566,
+      "expected_loss": 43619216.1473,
+      "approved_volume": 404466750.0,
+      "bad_rate_approved": 0.1691
+    },
+    {
+      "cutoff": 0.425,
+      "approval_rate": 0.9586,
+      "realised_profit": 16256670.8989,
+      "expected_loss": 44102276.9605,
+      "approved_volume": 406371150.0,
+      "bad_rate_approved": 0.17
+    },
+    {
+      "cutoff": 0.43,
+      "approval_rate": 0.9612,
+      "realised_profit": 16119599.4796,
+      "expected_loss": 44486436.354,
+      "approved_volume": 407869175.0,
+      "bad_rate_approved": 0.1708
+    },
+    {
+      "cutoff": 0.435,
+      "approval_rate": 0.964,
+      "realised_profit": 16083476.2955,
+      "expected_loss": 44906112.3238,
+      "approved_volume": 409486800.0,
+      "bad_rate_approved": 0.1715
+    },
+    {
+      "cutoff": 0.44,
+      "approval_rate": 0.9665,
+      "realised_profit": 16011624.4162,
+      "expected_loss": 45281249.8387,
+      "approved_volume": 410916500.0,
+      "bad_rate_approved": 0.1722
+    },
+    {
+      "cutoff": 0.445,
+      "approval_rate": 0.9692,
+      "realised_profit": 16053744.5056,
+      "expected_loss": 45718638.8863,
+      "approved_volume": 412564400.0,
+      "bad_rate_approved": 0.1728
+    },
+    {
+      "cutoff": 0.45,
+      "approval_rate": 0.9718,
+      "realised_profit": 15920584.324,
+      "expected_loss": 46141819.2849,
+      "approved_volume": 414140500.0,
+      "bad_rate_approved": 0.1735
+    },
+    {
+      "cutoff": 0.455,
+      "approval_rate": 0.974,
+      "realised_profit": 15783132.9693,
+      "expected_loss": 46483212.7811,
+      "approved_volume": 415397700.0,
+      "bad_rate_approved": 0.1742
+    },
+    {
+      "cutoff": 0.46,
+      "approval_rate": 0.9761,
+      "realised_profit": 15781719.5505,
+      "expected_loss": 46824312.3959,
+      "approved_volume": 416640425.0,
+      "bad_rate_approved": 0.1747
+    },
+    {
+      "cutoff": 0.465,
+      "approval_rate": 0.9782,
+      "realised_profit": 15651710.62,
+      "expected_loss": 47156606.7033,
+      "approved_volume": 417838500.0,
+      "bad_rate_approved": 0.1754
+    },
+    {
+      "cutoff": 0.47,
+      "approval_rate": 0.9801,
+      "realised_profit": 15699548.8666,
+      "expected_loss": 47478365.6729,
+      "approved_volume": 418984925.0,
+      "bad_rate_approved": 0.1758
+    },
+    {
+      "cutoff": 0.475,
+      "approval_rate": 0.982,
+      "realised_profit": 15569252.063,
+      "expected_loss": 47781237.6782,
+      "approved_volume": 420052850.0,
+      "bad_rate_approved": 0.1764
+    },
+    {
+      "cutoff": 0.48,
+      "approval_rate": 0.9837,
+      "realised_profit": 15419414.7987,
+      "expected_loss": 48083629.1246,
+      "approved_volume": 421108400.0,
+      "bad_rate_approved": 0.1769
+    },
+    {
+      "cutoff": 0.485,
+      "approval_rate": 0.9853,
+      "realised_profit": 15147509.0928,
+      "expected_loss": 48338999.8858,
+      "approved_volume": 421989875.0,
+      "bad_rate_approved": 0.1777
+    },
+    {
+      "cutoff": 0.49,
+      "approval_rate": 0.9865,
+      "realised_profit": 15093844.1897,
+      "expected_loss": 48520477.511,
+      "approved_volume": 422610650.0,
+      "bad_rate_approved": 0.178
+    },
+    {
+      "cutoff": 0.495,
+      "approval_rate": 0.9876,
+      "realised_profit": 14965871.6806,
+      "expected_loss": 48720030.9889,
+      "approved_volume": 423286325.0,
+      "bad_rate_approved": 0.1785
+    },
+    {
+      "cutoff": 0.5,
+      "approval_rate": 0.9889,
+      "realised_profit": 14843297.6458,
+      "expected_loss": 48927165.1879,
+      "approved_volume": 423980150.0,
+      "bad_rate_approved": 0.179
+    },
+    {
+      "cutoff": 0.505,
+      "approval_rate": 0.9902,
+      "realised_profit": 14874422.5095,
+      "expected_loss": 49157177.7692,
+      "approved_volume": 424743950.0,
+      "bad_rate_approved": 0.1792
+    },
+    {
+      "cutoff": 0.51,
+      "approval_rate": 0.9918,
+      "realised_profit": 14674740.049,
+      "expected_loss": 49411540.5042,
+      "approved_volume": 425579075.0,
+      "bad_rate_approved": 0.1799
+    },
+    {
+      "cutoff": 0.515,
+      "approval_rate": 0.9924,
+      "realised_profit": 14636101.2173,
+      "expected_loss": 49531812.7131,
+      "approved_volume": 425970450.0,
+      "bad_rate_approved": 0.18
+    },
+    {
+      "cutoff": 0.52,
+      "approval_rate": 0.9932,
+      "realised_profit": 14586257.8298,
+      "expected_loss": 49674176.2411,
+      "approved_volume": 426429150.0,
+      "bad_rate_approved": 0.1803
+    },
+    {
+      "cutoff": 0.525,
+      "approval_rate": 0.994,
+      "realised_profit": 14523973.593,
+      "expected_loss": 49800047.3101,
+      "approved_volume": 426830600.0,
+      "bad_rate_approved": 0.1806
+    },
+    {
+      "cutoff": 0.53,
+      "approval_rate": 0.9948,
+      "realised_profit": 14475009.4622,
+      "expected_loss": 49948304.911,
+      "approved_volume": 427298925.0,
+      "bad_rate_approved": 0.1808
+    },
+    {
+      "cutoff": 0.535,
+      "approval_rate": 0.9955,
+      "realised_profit": 14378254.9479,
+      "expected_loss": 50080711.2158,
+      "approved_volume": 427713475.0,
+      "bad_rate_approved": 0.1811
+    },
+    {
+      "cutoff": 0.54,
+      "approval_rate": 0.9959,
+      "realised_profit": 14344146.2222,
+      "expected_loss": 50138968.7361,
+      "approved_volume": 427894150.0,
+      "bad_rate_approved": 0.1813
+    },
+    {
+      "cutoff": 0.545,
+      "approval_rate": 0.9965,
+      "realised_profit": 14289736.0059,
+      "expected_loss": 50250256.8471,
+      "approved_volume": 428236125.0,
+      "bad_rate_approved": 0.1816
+    },
+    {
+      "cutoff": 0.55,
+      "approval_rate": 0.9968,
+      "realised_profit": 14264841.7128,
+      "expected_loss": 50303002.0336,
+      "approved_volume": 428396850.0,
+      "bad_rate_approved": 0.1817
+    },
+    {
+      "cutoff": 0.555,
+      "approval_rate": 0.9974,
+      "realised_profit": 14228835.0979,
+      "expected_loss": 50419645.4909,
+      "approved_volume": 428749100.0,
+      "bad_rate_approved": 0.1819
+    },
+    {
+      "cutoff": 0.56,
+      "approval_rate": 0.9978,
+      "realised_profit": 14208576.2389,
+      "expected_loss": 50504977.1523,
+      "approved_volume": 429004400.0,
+      "bad_rate_approved": 0.182
+    },
+    {
+      "cutoff": 0.565,
+      "approval_rate": 0.9981,
+      "realised_profit": 14209928.1187,
+      "expected_loss": 50574672.8669,
+      "approved_volume": 429210825.0,
+      "bad_rate_approved": 0.1821
+    },
+    {
+      "cutoff": 0.57,
+      "approval_rate": 0.9984,
+      "realised_profit": 14139246.7758,
+      "expected_loss": 50630603.8154,
+      "approved_volume": 429375200.0,
+      "bad_rate_approved": 0.1823
+    },
+    {
+      "cutoff": 0.575,
+      "approval_rate": 0.9987,
+      "realised_profit": 14110684.4948,
+      "expected_loss": 50674186.6393,
+      "approved_volume": 429502025.0,
+      "bad_rate_approved": 0.1824
+    },
+    {
+      "cutoff": 0.58,
+      "approval_rate": 0.9988,
+      "realised_profit": 14084445.6569,
+      "expected_loss": 50700946.6398,
+      "approved_volume": 429579275.0,
+      "bad_rate_approved": 0.1825
+    },
+    {
+      "cutoff": 0.585,
+      "approval_rate": 0.9991,
+      "realised_profit": 14019268.0953,
+      "expected_loss": 50750100.3739,
+      "approved_volume": 429719900.0,
+      "bad_rate_approved": 0.1826
+    },
+    {
+      "cutoff": 0.59,
+      "approval_rate": 0.9992,
+      "realised_profit": 13977682.0887,
+      "expected_loss": 50789466.3267,
+      "approved_volume": 429831775.0,
+      "bad_rate_approved": 0.1827
+    },
+    {
+      "cutoff": 0.595,
+      "approval_rate": 0.9994,
+      "realised_profit": 13983084.6331,
+      "expected_loss": 50810366.0511,
+      "approved_volume": 429890550.0,
+      "bad_rate_approved": 0.1828
+    },
+    {
+      "cutoff": 0.6,
+      "approval_rate": 0.9995,
+      "realised_profit": 13970540.6746,
+      "expected_loss": 50838020.6952,
+      "approved_volume": 429967775.0,
+      "bad_rate_approved": 0.1828
+    },
+    {
+      "cutoff": 0.605,
+      "approval_rate": 0.9995,
+      "realised_profit": 13956980.6746,
+      "expected_loss": 50846199.5483,
+      "approved_volume": 429990375.0,
+      "bad_rate_approved": 0.1828
+    }
+  ],
+  "cutoff_curve_holdout": [
+    {
+      "cutoff": 0.02,
+      "approval_rate": 0.006,
+      "realised_profit": 102011.6588,
+      "expected_loss": 19297.7829,
+      "approved_volume": 1790700.0,
+      "bad_rate_approved": 0.0152
+    },
+    {
+      "cutoff": 0.025,
+      "approval_rate": 0.0167,
+      "realised_profit": 322990.7981,
+      "expected_loss": 74465.4141,
+      "approved_volume": 5831325.0,
+      "bad_rate_approved": 0.0201
+    },
+    {
+      "cutoff": 0.03,
+      "approval_rate": 0.0292,
+      "realised_profit": 574989.6158,
+      "expected_loss": 159342.416,
+      "approved_volume": 10947425.0,
+      "bad_rate_approved": 0.0251
+    },
+    {
+      "cutoff": 0.035,
+      "approval_rate": 0.0397,
+      "realised_profit": 767059.4213,
+      "expected_loss": 240451.7598,
+      "approved_volume": 15094400.0,
+      "bad_rate_approved": 0.0284
+    },
+    {
+      "cutoff": 0.04,
+      "approval_rate": 0.0505,
+      "realised_profit": 955319.3116,
+      "expected_loss": 334513.6958,
+      "approved_volume": 19285475.0,
+      "bad_rate_approved": 0.0302
+    },
+    {
+      "cutoff": 0.045,
+      "approval_rate": 0.0621,
+      "realised_profit": 1151149.8657,
+      "expected_loss": 451213.9414,
+      "approved_volume": 23862575.0,
+      "bad_rate_approved": 0.0344
+    },
+    {
+      "cutoff": 0.05,
+      "approval_rate": 0.0754,
+      "realised_profit": 1475598.1697,
+      "expected_loss": 600218.4792,
+      "approved_volume": 29088000.0,
+      "bad_rate_approved": 0.0348
+    },
+    {
+      "cutoff": 0.055,
+      "approval_rate": 0.0888,
+      "realised_profit": 1697104.6417,
+      "expected_loss": 759071.4438,
+      "approved_volume": 34130225.0,
+      "bad_rate_approved": 0.0371
+    },
+    {
+      "cutoff": 0.06,
+      "approval_rate": 0.1034,
+      "realised_profit": 1990977.2631,
+      "expected_loss": 956686.5892,
+      "approved_volume": 39865300.0,
+      "bad_rate_approved": 0.0395
+    },
+    {
+      "cutoff": 0.065,
+      "approval_rate": 0.1192,
+      "realised_profit": 2255255.886,
+      "expected_loss": 1201051.0948,
+      "approved_volume": 46381750.0,
+      "bad_rate_approved": 0.0445
+    },
+    {
+      "cutoff": 0.07,
+      "approval_rate": 0.1354,
+      "realised_profit": 2522336.3911,
+      "expected_loss": 1464137.3517,
+      "approved_volume": 52870600.0,
+      "bad_rate_approved": 0.0482
+    },
+    {
+      "cutoff": 0.075,
+      "approval_rate": 0.1523,
+      "realised_profit": 2832972.1707,
+      "expected_loss": 1755847.652,
+      "approved_volume": 59560875.0,
+      "bad_rate_approved": 0.0517
+    },
+    {
+      "cutoff": 0.08,
+      "approval_rate": 0.1716,
+      "realised_profit": 3272686.3973,
+      "expected_loss": 2130495.9211,
+      "approved_volume": 67621075.0,
+      "bad_rate_approved": 0.0547
+    },
+    {
+      "cutoff": 0.085,
+      "approval_rate": 0.1916,
+      "realised_profit": 3689830.9205,
+      "expected_loss": 2499509.5648,
+      "approved_volume": 75078200.0,
+      "bad_rate_approved": 0.0573
+    },
+    {
+      "cutoff": 0.09,
+      "approval_rate": 0.2115,
+      "realised_profit": 4132106.3015,
+      "expected_loss": 2912037.278,
+      "approved_volume": 82938550.0,
+      "bad_rate_approved": 0.06
+    },
+    {
+      "cutoff": 0.095,
+      "approval_rate": 0.233,
+      "realised_profit": 4484628.7563,
+      "expected_loss": 3368341.472,
+      "approved_volume": 91158925.0,
+      "bad_rate_approved": 0.064
+    },
+    {
+      "cutoff": 0.1,
+      "approval_rate": 0.2559,
+      "realised_profit": 4946672.4933,
+      "expected_loss": 3872510.5519,
+      "approved_volume": 99780875.0,
+      "bad_rate_approved": 0.0673
+    },
+    {
+      "cutoff": 0.105,
+      "approval_rate": 0.2781,
+      "realised_profit": 5434376.8244,
+      "expected_loss": 4393586.7826,
+      "approved_volume": 108252225.0,
+      "bad_rate_approved": 0.0702
+    },
+    {
+      "cutoff": 0.11,
+      "approval_rate": 0.3006,
+      "realised_profit": 5928177.8663,
+      "expected_loss": 4975176.0385,
+      "approved_volume": 117268400.0,
+      "bad_rate_approved": 0.0724
+    },
+    {
+      "cutoff": 0.115,
+      "approval_rate": 0.3246,
+      "realised_profit": 6454860.9412,
+      "expected_loss": 5594200.9572,
+      "approved_volume": 126443775.0,
+      "bad_rate_approved": 0.0753
+    },
+    {
+      "cutoff": 0.12,
+      "approval_rate": 0.3462,
+      "realised_profit": 6901074.0447,
+      "expected_loss": 6162451.2231,
+      "approved_volume": 134507675.0,
+      "bad_rate_approved": 0.0777
+    },
+    {
+      "cutoff": 0.125,
+      "approval_rate": 0.3691,
+      "realised_profit": 7325208.6301,
+      "expected_loss": 6810168.9134,
+      "approved_volume": 143317450.0,
+      "bad_rate_approved": 0.0806
+    },
+    {
+      "cutoff": 0.13,
+      "approval_rate": 0.3906,
+      "realised_profit": 7853045.7113,
+      "expected_loss": 7472340.6253,
+      "approved_volume": 151977475.0,
+      "bad_rate_approved": 0.0832
+    },
+    {
+      "cutoff": 0.135,
+      "approval_rate": 0.4121,
+      "realised_profit": 8332370.4934,
+      "expected_loss": 8132526.3816,
+      "approved_volume": 160281425.0,
+      "bad_rate_approved": 0.0854
+    },
+    {
+      "cutoff": 0.14,
+      "approval_rate": 0.4317,
+      "realised_profit": 8692785.7957,
+      "expected_loss": 8786943.4532,
+      "approved_volume": 168212475.0,
+      "bad_rate_approved": 0.0883
+    },
+    {
+      "cutoff": 0.145,
+      "approval_rate": 0.4523,
+      "realised_profit": 9036813.7014,
+      "expected_loss": 9459763.0019,
+      "approved_volume": 176083075.0,
+      "bad_rate_approved": 0.0914
+    },
+    {
+      "cutoff": 0.15,
+      "approval_rate": 0.4714,
+      "realised_profit": 9278304.392,
+      "expected_loss": 10130739.5818,
+      "approved_volume": 183665400.0,
+      "bad_rate_approved": 0.0942
+    },
+    {
+      "cutoff": 0.155,
+      "approval_rate": 0.4903,
+      "realised_profit": 9601427.7041,
+      "expected_loss": 10791302.8303,
+      "approved_volume": 190887900.0,
+      "bad_rate_approved": 0.0962
+    },
+    {
+      "cutoff": 0.16,
+      "approval_rate": 0.5078,
+      "realised_profit": 9967717.7539,
+      "expected_loss": 11433210.3638,
+      "approved_volume": 197676375.0,
+      "bad_rate_approved": 0.0975
+    },
+    {
+      "cutoff": 0.165,
+      "approval_rate": 0.5256,
+      "realised_profit": 10254486.7318,
+      "expected_loss": 12155551.0063,
+      "approved_volume": 205082400.0,
+      "bad_rate_approved": 0.1002
+    },
+    {
+      "cutoff": 0.17,
+      "approval_rate": 0.5441,
+      "realised_profit": 10539271.0455,
+      "expected_loss": 12916453.2767,
+      "approved_volume": 212657825.0,
+      "bad_rate_approved": 0.1026
+    },
+    {
+      "cutoff": 0.175,
+      "approval_rate": 0.5614,
+      "realised_profit": 10792868.6423,
+      "expected_loss": 13708099.5521,
+      "approved_volume": 220309100.0,
+      "bad_rate_approved": 0.1058
+    },
+    {
+      "cutoff": 0.18,
+      "approval_rate": 0.5771,
+      "realised_profit": 11223293.2955,
+      "expected_loss": 14413464.8348,
+      "approved_volume": 226933800.0,
+      "bad_rate_approved": 0.1077
+    },
+    {
+      "cutoff": 0.185,
+      "approval_rate": 0.5927,
+      "realised_profit": 11576409.8465,
+      "expected_loss": 15136106.0102,
+      "approved_volume": 233530875.0,
+      "bad_rate_approved": 0.1097
+    },
+    {
+      "cutoff": 0.19,
+      "approval_rate": 0.6082,
+      "realised_profit": 11928162.1916,
+      "expected_loss": 15885338.555,
+      "approved_volume": 240190775.0,
+      "bad_rate_approved": 0.1113
+    },
+    {
+      "cutoff": 0.195,
+      "approval_rate": 0.6232,
+      "realised_profit": 12092977.4808,
+      "expected_loss": 16596798.5794,
+      "approved_volume": 246344625.0,
+      "bad_rate_approved": 0.1139
+    },
+    {
+      "cutoff": 0.2,
+      "approval_rate": 0.6371,
+      "realised_profit": 12339001.5283,
+      "expected_loss": 17267965.7176,
+      "approved_volume": 252011675.0,
+      "bad_rate_approved": 0.1159
+    },
+    {
+      "cutoff": 0.205,
+      "approval_rate": 0.6515,
+      "realised_profit": 12584036.6585,
+      "expected_loss": 17991951.1093,
+      "approved_volume": 257970825.0,
+      "bad_rate_approved": 0.1182
+    },
+    {
+      "cutoff": 0.21,
+      "approval_rate": 0.6649,
+      "realised_profit": 12912787.4572,
+      "expected_loss": 18714923.3827,
+      "approved_volume": 263779275.0,
+      "bad_rate_approved": 0.1195
+    },
+    {
+      "cutoff": 0.215,
+      "approval_rate": 0.6776,
+      "realised_profit": 13299002.376,
+      "expected_loss": 19410922.1394,
+      "approved_volume": 269237225.0,
+      "bad_rate_approved": 0.1213
+    },
+    {
+      "cutoff": 0.22,
+      "approval_rate": 0.69,
+      "realised_profit": 13512278.3834,
+      "expected_loss": 20069733.0355,
+      "approved_volume": 274284125.0,
+      "bad_rate_approved": 0.1229
+    },
+    {
+      "cutoff": 0.225,
+      "approval_rate": 0.7016,
+      "realised_profit": 13692142.4126,
+      "expected_loss": 20710130.2499,
+      "approved_volume": 279080525.0,
+      "bad_rate_approved": 0.1244
+    },
+    {
+      "cutoff": 0.23,
+      "approval_rate": 0.7142,
+      "realised_profit": 13999439.4726,
+      "expected_loss": 21454800.7461,
+      "approved_volume": 284536000.0,
+      "bad_rate_approved": 0.1259
+    },
+    {
+      "cutoff": 0.235,
+      "approval_rate": 0.7256,
+      "realised_profit": 14027191.9495,
+      "expected_loss": 22177040.0374,
+      "approved_volume": 289712725.0,
+      "bad_rate_approved": 0.128
+    },
+    {
+      "cutoff": 0.24,
+      "approval_rate": 0.7364,
+      "realised_profit": 14246546.622,
+      "expected_loss": 22849006.6578,
+      "approved_volume": 294430825.0,
+      "bad_rate_approved": 0.1293
+    },
+    {
+      "cutoff": 0.245,
+      "approval_rate": 0.7472,
+      "realised_profit": 14498884.5094,
+      "expected_loss": 23530936.9409,
+      "approved_volume": 299118500.0,
+      "bad_rate_approved": 0.1305
+    },
+    {
+      "cutoff": 0.25,
+      "approval_rate": 0.7569,
+      "realised_profit": 14619101.6436,
+      "expected_loss": 24144960.7792,
+      "approved_volume": 303252375.0,
+      "bad_rate_approved": 0.1323
+    },
+    {
+      "cutoff": 0.255,
+      "approval_rate": 0.7657,
+      "realised_profit": 14751784.3634,
+      "expected_loss": 24740118.7089,
+      "approved_volume": 307178850.0,
+      "bad_rate_approved": 0.1335
+    },
+    {
+      "cutoff": 0.26,
+      "approval_rate": 0.7743,
+      "realised_profit": 14795741.7388,
+      "expected_loss": 25285034.0687,
+      "approved_volume": 310707825.0,
+      "bad_rate_approved": 0.1349
+    },
+    {
+      "cutoff": 0.265,
+      "approval_rate": 0.7833,
+      "realised_profit": 14946477.1136,
+      "expected_loss": 25935116.453,
+      "approved_volume": 314834025.0,
+      "bad_rate_approved": 0.1364
+    },
+    {
+      "cutoff": 0.27,
+      "approval_rate": 0.7917,
+      "realised_profit": 14850335.4429,
+      "expected_loss": 26548731.1581,
+      "approved_volume": 318655875.0,
+      "bad_rate_approved": 0.1382
+    },
+    {
+      "cutoff": 0.275,
+      "approval_rate": 0.8001,
+      "realised_profit": 15047973.8042,
+      "expected_loss": 27188524.7128,
+      "approved_volume": 322567225.0,
+      "bad_rate_approved": 0.1398
+    },
+    {
+      "cutoff": 0.28,
+      "approval_rate": 0.8081,
+      "realised_profit": 14965526.095,
+      "expected_loss": 27836244.5827,
+      "approved_volume": 326458900.0,
+      "bad_rate_approved": 0.1417
+    },
+    {
+      "cutoff": 0.285,
+      "approval_rate": 0.8168,
+      "realised_profit": 15053230.5991,
+      "expected_loss": 28507344.4593,
+      "approved_volume": 330418950.0,
+      "bad_rate_approved": 0.1432
+    },
+    {
+      "cutoff": 0.29,
+      "approval_rate": 0.8251,
+      "realised_profit": 15134101.9207,
+      "expected_loss": 29206745.4216,
+      "approved_volume": 334473375.0,
+      "bad_rate_approved": 0.1446
+    },
+    {
+      "cutoff": 0.295,
+      "approval_rate": 0.8328,
+      "realised_profit": 15255358.3919,
+      "expected_loss": 29854706.1538,
+      "approved_volume": 338166625.0,
+      "bad_rate_approved": 0.1459
+    },
+    {
+      "cutoff": 0.3,
+      "approval_rate": 0.8398,
+      "realised_profit": 15378151.0791,
+      "expected_loss": 30465526.7213,
+      "approved_volume": 341589725.0,
+      "bad_rate_approved": 0.147
+    },
+    {
+      "cutoff": 0.305,
+      "approval_rate": 0.8467,
+      "realised_profit": 15358720.8432,
+      "expected_loss": 31101259.8142,
+      "approved_volume": 345091650.0,
+      "bad_rate_approved": 0.1484
+    },
+    {
+      "cutoff": 0.31,
+      "approval_rate": 0.8534,
+      "realised_profit": 15507776.7607,
+      "expected_loss": 31657943.5425,
+      "approved_volume": 348109675.0,
+      "bad_rate_approved": 0.1495
+    },
+    {
+      "cutoff": 0.315,
+      "approval_rate": 0.8606,
+      "realised_profit": 15458943.4176,
+      "expected_loss": 32338601.0207,
+      "approved_volume": 351740375.0,
+      "bad_rate_approved": 0.1508
+    },
+    {
+      "cutoff": 0.32,
+      "approval_rate": 0.8673,
+      "realised_profit": 15395474.3142,
+      "expected_loss": 32995231.2565,
+      "approved_volume": 355185625.0,
+      "bad_rate_approved": 0.1521
+    },
+    {
+      "cutoff": 0.325,
+      "approval_rate": 0.8737,
+      "realised_profit": 15465265.5363,
+      "expected_loss": 33615473.9813,
+      "approved_volume": 358387925.0,
+      "bad_rate_approved": 0.1532
+    },
+    {
+      "cutoff": 0.33,
+      "approval_rate": 0.8797,
+      "realised_profit": 15381599.2639,
+      "expected_loss": 34278307.5782,
+      "approved_volume": 361759025.0,
+      "bad_rate_approved": 0.1543
+    },
+    {
+      "cutoff": 0.335,
+      "approval_rate": 0.8854,
+      "realised_profit": 15359584.629,
+      "expected_loss": 34840079.9918,
+      "approved_volume": 364574650.0,
+      "bad_rate_approved": 0.1555
+    },
+    {
+      "cutoff": 0.34,
+      "approval_rate": 0.8908,
+      "realised_profit": 15328871.7268,
+      "expected_loss": 35450865.2473,
+      "approved_volume": 367591900.0,
+      "bad_rate_approved": 0.1567
+    },
+    {
+      "cutoff": 0.345,
+      "approval_rate": 0.8964,
+      "realised_profit": 15537502.4513,
+      "expected_loss": 36113064.9997,
+      "approved_volume": 370812700.0,
+      "bad_rate_approved": 0.1576
+    },
+    {
+      "cutoff": 0.35,
+      "approval_rate": 0.9017,
+      "realised_profit": 15567905.0231,
+      "expected_loss": 36668583.3303,
+      "approved_volume": 373476075.0,
+      "bad_rate_approved": 0.1587
+    },
+    {
+      "cutoff": 0.355,
+      "approval_rate": 0.9066,
+      "realised_profit": 15684674.1187,
+      "expected_loss": 37212671.7419,
+      "approved_volume": 376048950.0,
+      "bad_rate_approved": 0.1594
+    },
+    {
+      "cutoff": 0.36,
+      "approval_rate": 0.9107,
+      "realised_profit": 15649603.969,
+      "expected_loss": 37659158.3597,
+      "approved_volume": 378132250.0,
+      "bad_rate_approved": 0.1602
+    },
+    {
+      "cutoff": 0.365,
+      "approval_rate": 0.9165,
+      "realised_profit": 15664634.3691,
+      "expected_loss": 38325078.9802,
+      "approved_volume": 381194050.0,
+      "bad_rate_approved": 0.1613
+    },
+    {
+      "cutoff": 0.37,
+      "approval_rate": 0.9204,
+      "realised_profit": 15716020.0878,
+      "expected_loss": 38775148.6283,
+      "approved_volume": 383234975.0,
+      "bad_rate_approved": 0.1619
+    },
+    {
+      "cutoff": 0.375,
+      "approval_rate": 0.9246,
+      "realised_profit": 15839056.7472,
+      "expected_loss": 39278559.9336,
+      "approved_volume": 385487450.0,
+      "bad_rate_approved": 0.1626
+    },
+    {
+      "cutoff": 0.38,
+      "approval_rate": 0.9284,
+      "realised_profit": 15794777.2699,
+      "expected_loss": 39736216.0736,
+      "approved_volume": 387507400.0,
+      "bad_rate_approved": 0.1634
+    },
+    {
+      "cutoff": 0.385,
+      "approval_rate": 0.9329,
+      "realised_profit": 15589289.054,
+      "expected_loss": 40315250.1204,
+      "approved_volume": 390031450.0,
+      "bad_rate_approved": 0.1646
+    },
+    {
+      "cutoff": 0.39,
+      "approval_rate": 0.9366,
+      "realised_profit": 15471243.8347,
+      "expected_loss": 40784500.3254,
+      "approved_volume": 392049150.0,
+      "bad_rate_approved": 0.1654
+    },
+    {
+      "cutoff": 0.395,
+      "approval_rate": 0.9402,
+      "realised_profit": 15323716.881,
+      "expected_loss": 41199503.0319,
+      "approved_volume": 393812200.0,
+      "bad_rate_approved": 0.1664
+    },
+    {
+      "cutoff": 0.4,
+      "approval_rate": 0.9433,
+      "realised_profit": 15231490.3849,
+      "expected_loss": 41585026.0241,
+      "approved_volume": 395427600.0,
+      "bad_rate_approved": 0.1671
+    },
+    {
+      "cutoff": 0.405,
+      "approval_rate": 0.9465,
+      "realised_profit": 15147751.6562,
+      "expected_loss": 42029786.2211,
+      "approved_volume": 397269025.0,
+      "bad_rate_approved": 0.168
+    },
+    {
+      "cutoff": 0.41,
+      "approval_rate": 0.9501,
+      "realised_profit": 15083821.0945,
+      "expected_loss": 42510115.3578,
+      "approved_volume": 399234075.0,
+      "bad_rate_approved": 0.1689
+    },
+    {
+      "cutoff": 0.415,
+      "approval_rate": 0.9529,
+      "realised_profit": 14943149.8892,
+      "expected_loss": 42901210.4255,
+      "approved_volume": 400814300.0,
+      "bad_rate_approved": 0.1697
+    },
+    {
+      "cutoff": 0.42,
+      "approval_rate": 0.9556,
+      "realised_profit": 14840004.9635,
+      "expected_loss": 43277351.4791,
+      "approved_volume": 402315250.0,
+      "bad_rate_approved": 0.1703
+    },
+    {
+      "cutoff": 0.425,
+      "approval_rate": 0.9587,
+      "realised_profit": 14811640.5436,
+      "expected_loss": 43720460.9494,
+      "approved_volume": 404063375.0,
+      "bad_rate_approved": 0.1711
+    },
+    {
+      "cutoff": 0.43,
+      "approval_rate": 0.9613,
+      "realised_profit": 14779825.232,
+      "expected_loss": 44105353.805,
+      "approved_volume": 405564000.0,
+      "bad_rate_approved": 0.1717
+    },
+    {
+      "cutoff": 0.435,
+      "approval_rate": 0.9644,
+      "realised_profit": 14537480.2669,
+      "expected_loss": 44601856.1504,
+      "approved_volume": 407477250.0,
+      "bad_rate_approved": 0.1727
+    },
+    {
+      "cutoff": 0.44,
+      "approval_rate": 0.967,
+      "realised_profit": 14449064.5924,
+      "expected_loss": 44953930.5989,
+      "approved_volume": 408818475.0,
+      "bad_rate_approved": 0.1733
+    },
+    {
+      "cutoff": 0.445,
+      "approval_rate": 0.97,
+      "realised_profit": 14538864.511,
+      "expected_loss": 45469609.8544,
+      "approved_volume": 410761325.0,
+      "bad_rate_approved": 0.1739
+    },
+    {
+      "cutoff": 0.45,
+      "approval_rate": 0.9722,
+      "realised_profit": 14348698.4896,
+      "expected_loss": 45819207.211,
+      "approved_volume": 412063225.0,
+      "bad_rate_approved": 0.1747
+    },
+    {
+      "cutoff": 0.455,
+      "approval_rate": 0.9742,
+      "realised_profit": 14324253.6801,
+      "expected_loss": 46129959.3027,
+      "approved_volume": 413208425.0,
+      "bad_rate_approved": 0.1751
+    },
+    {
+      "cutoff": 0.46,
+      "approval_rate": 0.9762,
+      "realised_profit": 14225461.3142,
+      "expected_loss": 46442687.7231,
+      "approved_volume": 414348075.0,
+      "bad_rate_approved": 0.1756
+    },
+    {
+      "cutoff": 0.465,
+      "approval_rate": 0.9781,
+      "realised_profit": 14186614.0299,
+      "expected_loss": 46738696.0103,
+      "approved_volume": 415414925.0,
+      "bad_rate_approved": 0.1761
+    },
+    {
+      "cutoff": 0.47,
+      "approval_rate": 0.9801,
+      "realised_profit": 14097280.8396,
+      "expected_loss": 47072262.1141,
+      "approved_volume": 416604675.0,
+      "bad_rate_approved": 0.1766
+    },
+    {
+      "cutoff": 0.475,
+      "approval_rate": 0.9818,
+      "realised_profit": 13920264.0449,
+      "expected_loss": 47354795.1276,
+      "approved_volume": 417601000.0,
+      "bad_rate_approved": 0.1774
+    },
+    {
+      "cutoff": 0.48,
+      "approval_rate": 0.9833,
+      "realised_profit": 13944208.0703,
+      "expected_loss": 47601347.5333,
+      "approved_volume": 418461400.0,
+      "bad_rate_approved": 0.1776
+    },
+    {
+      "cutoff": 0.485,
+      "approval_rate": 0.9848,
+      "realised_profit": 13897143.6051,
+      "expected_loss": 47854921.0993,
+      "approved_volume": 419336800.0,
+      "bad_rate_approved": 0.1781
+    },
+    {
+      "cutoff": 0.49,
+      "approval_rate": 0.9861,
+      "realised_profit": 13940375.1856,
+      "expected_loss": 48071409.8139,
+      "approved_volume": 420077150.0,
+      "bad_rate_approved": 0.1783
+    },
+    {
+      "cutoff": 0.495,
+      "approval_rate": 0.9875,
+      "realised_profit": 13925325.7849,
+      "expected_loss": 48331710.1279,
+      "approved_volume": 420957975.0,
+      "bad_rate_approved": 0.1787
+    },
+    {
+      "cutoff": 0.5,
+      "approval_rate": 0.9888,
+      "realised_profit": 13967750.3132,
+      "expected_loss": 48573811.8123,
+      "approved_volume": 421769400.0,
+      "bad_rate_approved": 0.1789
+    },
+    {
+      "cutoff": 0.505,
+      "approval_rate": 0.9903,
+      "realised_profit": 13870769.5951,
+      "expected_loss": 48833520.1424,
+      "approved_volume": 422630725.0,
+      "bad_rate_approved": 0.1795
+    },
+    {
+      "cutoff": 0.51,
+      "approval_rate": 0.9912,
+      "realised_profit": 13841896.0576,
+      "expected_loss": 48973745.5362,
+      "approved_volume": 423091200.0,
+      "bad_rate_approved": 0.1797
+    },
+    {
+      "cutoff": 0.515,
+      "approval_rate": 0.9921,
+      "realised_profit": 13822667.5291,
+      "expected_loss": 49150826.7572,
+      "approved_volume": 423667325.0,
+      "bad_rate_approved": 0.1799
+    },
+    {
+      "cutoff": 0.52,
+      "approval_rate": 0.993,
+      "realised_profit": 13770241.0985,
+      "expected_loss": 49300632.1658,
+      "approved_volume": 424150025.0,
+      "bad_rate_approved": 0.1802
+    },
+    {
+      "cutoff": 0.525,
+      "approval_rate": 0.9937,
+      "realised_profit": 13657802.9467,
+      "expected_loss": 49427952.3167,
+      "approved_volume": 424556175.0,
+      "bad_rate_approved": 0.1806
+    },
+    {
+      "cutoff": 0.53,
+      "approval_rate": 0.9945,
+      "realised_profit": 13580054.4567,
+      "expected_loss": 49555272.7954,
+      "approved_volume": 424958550.0,
+      "bad_rate_approved": 0.181
+    },
+    {
+      "cutoff": 0.535,
+      "approval_rate": 0.9953,
+      "realised_profit": 13535731.8828,
+      "expected_loss": 49726516.4046,
+      "approved_volume": 425495025.0,
+      "bad_rate_approved": 0.1812
+    },
+    {
+      "cutoff": 0.54,
+      "approval_rate": 0.9958,
+      "realised_profit": 13504465.0716,
+      "expected_loss": 49810683.5934,
+      "approved_volume": 425755975.0,
+      "bad_rate_approved": 0.1813
+    },
+    {
+      "cutoff": 0.545,
+      "approval_rate": 0.996,
+      "realised_profit": 13505757.7965,
+      "expected_loss": 49846543.6267,
+      "approved_volume": 425866200.0,
+      "bad_rate_approved": 0.1814
+    },
+    {
+      "cutoff": 0.55,
+      "approval_rate": 0.9965,
+      "realised_profit": 13462018.363,
+      "expected_loss": 49950311.9278,
+      "approved_volume": 426181975.0,
+      "bad_rate_approved": 0.1816
+    },
+    {
+      "cutoff": 0.555,
+      "approval_rate": 0.9969,
+      "realised_profit": 13477596.9871,
+      "expected_loss": 50024531.0158,
+      "approved_volume": 426405775.0,
+      "bad_rate_approved": 0.1816
+    },
+    {
+      "cutoff": 0.56,
+      "approval_rate": 0.9973,
+      "realised_profit": 13338484.8381,
+      "expected_loss": 50120130.9759,
+      "approved_volume": 426691475.0,
+      "bad_rate_approved": 0.1819
+    },
+    {
+      "cutoff": 0.565,
+      "approval_rate": 0.9977,
+      "realised_profit": 13277097.3837,
+      "expected_loss": 50185010.0467,
+      "approved_volume": 426883750.0,
+      "bad_rate_approved": 0.1821
+    },
+    {
+      "cutoff": 0.57,
+      "approval_rate": 0.9981,
+      "realised_profit": 13255626.5206,
+      "expected_loss": 50278466.045,
+      "approved_volume": 427158050.0,
+      "bad_rate_approved": 0.1823
+    },
+    {
+      "cutoff": 0.575,
+      "approval_rate": 0.9986,
+      "realised_profit": 13202202.0113,
+      "expected_loss": 50345798.4063,
+      "approved_volume": 427354075.0,
+      "bad_rate_approved": 0.1825
+    },
+    {
+      "cutoff": 0.58,
+      "approval_rate": 0.9991,
+      "realised_profit": 13141172.3029,
+      "expected_loss": 50440478.0282,
+      "approved_volume": 427627275.0,
+      "bad_rate_approved": 0.1827
+    },
+    {
+      "cutoff": 0.585,
+      "approval_rate": 0.9992,
+      "realised_profit": 13111911.1658,
+      "expected_loss": 50477293.1028,
+      "approved_volume": 427732775.0,
+      "bad_rate_approved": 0.1827
+    },
+    {
+      "cutoff": 0.59,
+      "approval_rate": 0.9994,
+      "realised_profit": 13103888.0972,
+      "expected_loss": 50508098.0083,
+      "approved_volume": 427820150.0,
+      "bad_rate_approved": 0.1828
+    },
+    {
+      "cutoff": 0.595,
+      "approval_rate": 0.9995,
+      "realised_profit": 13080803.0972,
+      "expected_loss": 50521800.1623,
+      "approved_volume": 427858625.0,
+      "bad_rate_approved": 0.1829
+    },
+    {
+      "cutoff": 0.6,
+      "approval_rate": 0.9995,
+      "realised_profit": 13095729.633,
+      "expected_loss": 50534337.5073,
+      "approved_volume": 427893625.0,
+      "bad_rate_approved": 0.1829
+    },
+    {
+      "cutoff": 0.605,
+      "approval_rate": 0.9996,
+      "realised_profit": 13066959.8641,
+      "expected_loss": 50562119.0454,
+      "approved_volume": 427970500.0,
+      "bad_rate_approved": 0.1829
+    }
+  ],
+  "scenarios": {
+    "base": {
+      "cutoff": 0.295,
+      "applicants": 32787,
+      "approved": 27304,
+      "approval_rate": 0.8328,
+      "mean_pd_all": 0.1833,
+      "mean_pd_approved": 0.1435,
+      "expected_loss_all": 50619195.16,
+      "expected_loss_approved": 29854706.15,
+      "expected_loss_reduction": 0.4102,
+      "expected_loss_rate_approved": 0.0883,
+      "expected_profit_all": 13462224.24,
+      "expected_profit_approved": 16111402.57,
+      "approved_volume": 338166625.0,
+      "lgd": 0.6,
+      "actual_bad_rate_all": 0.1831,
+      "actual_bad_rate_approved": 0.1459,
+      "realised_profit_all": 13016876.94,
+      "realised_profit_approved": 15255358.39,
+      "scenario": "base",
+      "label": "Base case",
+      "description": "Applicants as observed; model PDs unchanged."
+    },
+    "recession": {
+      "cutoff": 0.295,
+      "applicants": 32787,
+      "approved": 20764,
+      "approval_rate": 0.6333,
+      "mean_pd_all": 0.2625,
+      "mean_pd_approved": 0.1721,
+      "expected_loss_all": 84122554.79,
+      "expected_loss_approved": 30048031.34,
+      "expected_loss_reduction": 0.6428,
+      "expected_loss_rate_approved": 0.1213,
+      "expected_profit_all": -28250269.36,
+      "expected_profit_approved": -2436558.15,
+      "approved_volume": 247779700.0,
+      "lgd": 0.7,
+      "actual_bad_rate_all": 0.1831,
+      "actual_bad_rate_approved": 0.1158,
+      "realised_profit_all": 4531574.44,
+      "realised_profit_approved": 9352783.12,
+      "scenario": "recession",
+      "label": "Recession",
+      "description": "Incomes fall 15%, card utilisation rises 10 points, LGD rises to 70%, and a macro overlay raises default odds by 40% on top of the re-scored PD."
+    },
+    "rate_plus_2": {
+      "cutoff": 0.295,
+      "applicants": 32787,
+      "approved": 25218,
+      "approval_rate": 0.7691,
+      "mean_pd_all": 0.2142,
+      "mean_pd_approved": 0.1626,
+      "expected_loss_all": 58640587.64,
+      "expected_loss_approved": 30476234.62,
+      "expected_loss_reduction": 0.4803,
+      "expected_loss_rate_approved": 0.099,
+      "expected_profit_all": 12234897.21,
+      "expected_profit_approved": 15641599.44,
+      "approved_volume": 307859475.0,
+      "lgd": 0.6,
+      "actual_bad_rate_all": 0.1831,
+      "actual_bad_rate_approved": 0.1355,
+      "realised_profit_all": 22617746.34,
+      "realised_profit_approved": 21971474.54,
+      "scenario": "rate_plus_2",
+      "label": "+2% interest rate",
+      "description": "Every loan's rate rises 2 points: instalments and DTI are recomputed, the model re-scores PD, and good loans earn the higher interest."
+    }
+  },
+  "global_importance": [
+    {
+      "field": "int_rate",
+      "mean_abs_shap": 0.4637
+    },
+    {
+      "field": "log_annual_inc",
+      "mean_abs_shap": 0.165
+    },
+    {
+      "field": "loan_to_income",
+      "mean_abs_shap": 0.1408
+    },
+    {
+      "field": "term_months",
+      "mean_abs_shap": 0.1027
+    },
+    {
+      "field": "dti",
+      "mean_abs_shap": 0.099
+    },
+    {
+      "field": "revol_util",
+      "mean_abs_shap": 0.0814
+    },
+    {
+      "field": "purpose",
+      "mean_abs_shap": 0.067
+    },
+    {
+      "field": "addr_state",
+      "mean_abs_shap": 0.047
+    },
+    {
+      "field": "home_ownership",
+      "mean_abs_shap": 0.0399
+    },
+    {
+      "field": "total_acc",
+      "mean_abs_shap": 0.0392
+    },
+    {
+      "field": "emp_length",
+      "mean_abs_shap": 0.029
+    },
+    {
+      "field": "longest_credit_length",
+      "mean_abs_shap": 0.0221
+    },
+    {
+      "field": "installment",
+      "mean_abs_shap": 0.0168
+    },
+    {
+      "field": "loan_amnt",
+      "mean_abs_shap": 0.0121
+    },
+    {
+      "field": "installment_to_income",
+      "mean_abs_shap": 0.0119
+    },
+    {
+      "field": "verification_status",
+      "mean_abs_shap": 0.0066
+    },
+    {
+      "field": "delinq_2yrs",
+      "mean_abs_shap": 0.0042
+    }
+  ],
+  "shap_base_value": -1.6961847507960033,
+  "psi": [
+    {
+      "batch": "holdout",
+      "variable": "pd_score",
+      "type": "score",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "loan_amnt",
+      "type": "feature",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "term_months",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "int_rate",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "emp_length",
+      "type": "feature",
+      "psi": 0.0004,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "log_annual_inc",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "dti",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "delinq_2yrs",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "revol_util",
+      "type": "feature",
+      "psi": 0.0005,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "total_acc",
+      "type": "feature",
+      "psi": 0.0002,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "longest_credit_length",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "installment",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "loan_to_income",
+      "type": "feature",
+      "psi": 0.0004,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "installment_to_income",
+      "type": "feature",
+      "psi": 0.0004,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "home_ownership",
+      "type": "feature",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "purpose",
+      "type": "feature",
+      "psi": 0.0005,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "addr_state",
+      "type": "feature",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "batch": "holdout",
+      "variable": "verification_status",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "pd_score",
+      "type": "score",
+      "psi": 0.3541,
+      "status": "alert"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "loan_amnt",
+      "type": "feature",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "term_months",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "int_rate",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "emp_length",
+      "type": "feature",
+      "psi": 0.0004,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "log_annual_inc",
+      "type": "feature",
+      "psi": 0.103,
+      "status": "monitor"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "dti",
+      "type": "feature",
+      "psi": 0.1265,
+      "status": "monitor"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "delinq_2yrs",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "revol_util",
+      "type": "feature",
+      "psi": 0.1553,
+      "status": "monitor"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "total_acc",
+      "type": "feature",
+      "psi": 0.0002,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "longest_credit_length",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "installment",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "loan_to_income",
+      "type": "feature",
+      "psi": 0.0893,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "installment_to_income",
+      "type": "feature",
+      "psi": 0.0866,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "home_ownership",
+      "type": "feature",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "purpose",
+      "type": "feature",
+      "psi": 0.0005,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "addr_state",
+      "type": "feature",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "batch": "recession_applicants (simulated)",
+      "variable": "verification_status",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "pd_score",
+      "type": "score",
+      "psi": 0.1046,
+      "status": "monitor"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "loan_amnt",
+      "type": "feature",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "term_months",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "int_rate",
+      "type": "feature",
+      "psi": 0.4107,
+      "status": "alert"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "emp_length",
+      "type": "feature",
+      "psi": 0.0004,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "log_annual_inc",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "dti",
+      "type": "feature",
+      "psi": 0.0016,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "delinq_2yrs",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "revol_util",
+      "type": "feature",
+      "psi": 0.0005,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "total_acc",
+      "type": "feature",
+      "psi": 0.0002,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "longest_credit_length",
+      "type": "feature",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "installment",
+      "type": "feature",
+      "psi": 0.0034,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "loan_to_income",
+      "type": "feature",
+      "psi": 0.0004,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "installment_to_income",
+      "type": "feature",
+      "psi": 0.0053,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "home_ownership",
+      "type": "feature",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "purpose",
+      "type": "feature",
+      "psi": 0.0005,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "addr_state",
+      "type": "feature",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "batch": "rate_plus_2_applicants (simulated)",
+      "variable": "verification_status",
+      "type": "feature",
+      "psi": 0.0,
+      "status": "stable"
+    }
+  ],
+  "build_seconds": 43.1
+}

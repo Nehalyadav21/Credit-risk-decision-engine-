@@ -1,0 +1,15 @@
+check,failing_rows,total_rows,failing_pct
+missing_annual_inc,4,163987,0.002
+missing_emp_length,5804,163987,3.539
+missing_revol_util,193,163987,0.118
+missing_credit_history,29,163987,0.018
+non_positive_income,0,163987,0.0
+extreme_income_over_1m,23,163987,0.014
+dti_out_of_range,0,163987,0.0
+revol_util_over_120,4,163987,0.002
+int_rate_out_of_range,0,163987,0.0
+loan_amnt_out_of_range,0,163987,0.0
+unknown_term,0,163987,0.0
+rare_home_ownership,187,163987,0.114
+invalid_target,0,163987,0.0
+duplicate_rows,0,163987,0.0

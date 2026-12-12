@@ -1,0 +1,55 @@
+batch,variable,type,psi,status
+holdout,pd_score,score,0.0003,stable
+holdout,loan_amnt,feature,0.0001,stable
+holdout,term_months,feature,0.0,stable
+holdout,int_rate,feature,0.0003,stable
+holdout,emp_length,feature,0.0004,stable
+holdout,log_annual_inc,feature,0.0003,stable
+holdout,dti,feature,0.0003,stable
+holdout,delinq_2yrs,feature,0.0,stable
+holdout,revol_util,feature,0.0005,stable
+holdout,total_acc,feature,0.0002,stable
+holdout,longest_credit_length,feature,0.0003,stable
+holdout,installment,feature,0.0003,stable
+holdout,loan_to_income,feature,0.0004,stable
+holdout,installment_to_income,feature,0.0004,stable
+holdout,home_ownership,feature,0.0001,stable
+holdout,purpose,feature,0.0005,stable
+holdout,addr_state,feature,0.0022,stable
+holdout,verification_status,feature,0.0,stable
+recession_applicants (simulated),pd_score,score,0.3541,alert
+recession_applicants (simulated),loan_amnt,feature,0.0001,stable
+recession_applicants (simulated),term_months,feature,0.0,stable
+recession_applicants (simulated),int_rate,feature,0.0003,stable
+recession_applicants (simulated),emp_length,feature,0.0004,stable
+recession_applicants (simulated),log_annual_inc,feature,0.103,monitor
+recession_applicants (simulated),dti,feature,0.1265,monitor
+recession_applicants (simulated),delinq_2yrs,feature,0.0,stable
+recession_applicants (simulated),revol_util,feature,0.1553,monitor
+recession_applicants (simulated),total_acc,feature,0.0002,stable
+recession_applicants (simulated),longest_credit_length,feature,0.0003,stable
+recession_applicants (simulated),installment,feature,0.0003,stable
+recession_applicants (simulated),loan_to_income,feature,0.0893,stable
+recession_applicants (simulated),installment_to_income,feature,0.0866,stable
+recession_applicants (simulated),home_ownership,feature,0.0001,stable
+recession_applicants (simulated),purpose,feature,0.0005,stable
+recession_applicants (simulated),addr_state,feature,0.0022,stable
+recession_applicants (simulated),verification_status,feature,0.0,stable
+rate_plus_2_applicants (simulated),pd_score,score,0.1046,monitor
+rate_plus_2_applicants (simulated),loan_amnt,feature,0.0001,stable
+rate_plus_2_applicants (simulated),term_months,feature,0.0,stable
+rate_plus_2_applicants (simulated),int_rate,feature,0.4107,alert
+rate_plus_2_applicants (simulated),emp_length,feature,0.0004,stable
+rate_plus_2_applicants (simulated),log_annual_inc,feature,0.0003,stable
+rate_plus_2_applicants (simulated),dti,feature,0.0016,stable
+rate_plus_2_applicants (simulated),delinq_2yrs,feature,0.0,stable
+rate_plus_2_applicants (simulated),revol_util,feature,0.0005,stable
+rate_plus_2_applicants (simulated),total_acc,feature,0.0002,stable
+rate_plus_2_applicants (simulated),longest_credit_length,feature,0.0003,stable
+rate_plus_2_applicants (simulated),installment,feature,0.0034,stable
+rate_plus_2_applicants (simulated),loan_to_income,feature,0.0004,stable
+rate_plus_2_applicants (simulated),installment_to_income,feature,0.0053,stable
+rate_plus_2_applicants (simulated),home_ownership,feature,0.0001,stable
+rate_plus_2_applicants (simulated),purpose,feature,0.0005,stable
+rate_plus_2_applicants (simulated),addr_state,feature,0.0022,stable
+rate_plus_2_applicants (simulated),verification_status,feature,0.0,stable
